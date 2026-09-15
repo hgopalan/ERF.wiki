@@ -23,12 +23,16 @@ Snapshot as of September 2026. Details and numbers are in the PRs and case READM
 - Real-terrain demonstrations: Marshall and Palisades, LANDFIRE fuel-map and HRRR wind tools,
   map animations.
 - Verification suite with exact solutions and a plume case; CTest smoke tests for all fire decks.
+- Nested runs: the fire grid on the finest AMR level by default (`erf.fire.anchor_level`), its
+  heat reaching coarser levels by average-down; reach estimate and guard band at the fire-grid edge.
 
 ## Open
 
 - Rerun Marshall and Palisades with the fuel maps and the 267-degree HRRR wind after the
   recent fixes; refresh the README numbers.
-- Fire physics backlog: AMR fire level, structure ignition, radiative fraction, canopy layers,
+- Fire on a moving fine level: fire state that survives a regrid, then refinement that follows
+  the front (the guard band is the trigger).
+- Fire physics backlog: structure ignition, radiative fraction, canopy layers,
   embers, ensembles, live-moisture dynamics, rain, suppression; BURNUP deferred.
 - Known defect recorded by the verification cases: the front wrapping a masked obstacle lags
   half a cell.
